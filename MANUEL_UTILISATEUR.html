@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuel Utilisateur - Quran Kareem Hifd v1.0</title>
+    <style>
+        :root {
+            --primary-color: #004D40; 
+            --accent-color: #C5A059;  
+            --bg-color: #F9F7F2;
+            --text-color: #2C3E50;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .lang-switcher {
+            background-color: var(--primary-color);
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            border-bottom: 3px solid var(--accent-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 6px 20px;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .lang-btn:hover { background: rgba(197, 160, 89, 0.2); }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+            padding: 2.5rem 1rem;
+            text-align: center;
+        }
+
+        header h1 { margin: 0; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        header p { margin: 0.5rem 0 0; color: var(--white); font-style: italic; font-size: 1.1rem; }
+
+        nav {
+            background: var(--white);
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { background: var(--bg-color); color: var(--accent-color); }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: var(--white);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 6px solid var(--accent-color);
+            padding-left: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        [dir="rtl"] h2 {
+            border-left: none;
+            border-right: 6px solid var(--accent-color);
+            padding-left: 0;
+            padding-right: 1.2rem;
+        }
+
+        .image-block {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 1px solid #f0f0f0;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .image-block img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .options-title {
+            text-align: left;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        [dir="rtl"] .options-title { text-align: right; }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .options-list li {
+            margin-bottom: 1.2rem;
+            padding-left: 2rem;
+            position: relative;
+            text-align: left;
+        }
+
+        [dir="rtl"] .options-list li {
+            padding-left: 0;
+            padding-right: 2rem;
+            text-align: right;
+        }
+
+        .options-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.8rem;
+            position: absolute;
+            left: 0.3rem;
+            top: -0.3rem;
+        }
+
+        [dir="rtl"] .options-list li::before {
+            left: auto;
+            right: 0.3rem;
+        }
+
+        .highlight { font-weight: bold; color: var(--primary-color); }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: var(--primary-color);
+            color: var(--white);
+            margin-top: 4rem;
+        }
+
+        .lang-content { display: none; }
+        .lang-content.visible { display: block; }
+
+        @media print { .lang-switcher { display: none; } }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switcher">
+        <button class="lang-btn active" id="btn-fr" onclick="setLanguage('fr')">Français</button>
+        <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" id="btn-ar" onclick="setLanguage('ar')">العربية</button>
+    </div>
+
+    <!-- =========================================================================
+         SECTION FRANÇAIS (FULL DETAILS)
+         ========================================================================= -->
+    <div id="content-fr" class="lang-content visible">
+        <header>
+            <h1>Quran Kareem Hifd v1.0</h1>
+            <p>Manuel d'utilisation complet pour votre mémorisation et lecture</p>
+        </header>
+        <nav>
+            <a href="#fr-accueil">Accueil</a>
+            <a href="#fr-mushaf">Mushaf</a>
+            <a href="#fr-lecture">Lecture</a>
+            <a href="#fr-prieres">Prières</a>
+            <a href="#fr-hifz">Hifz</a>
+            <a href="#fr-stats">Stats</a>
+            <a href="#fr-reglages">Réglages</a>
+        </nav>
+        <main>
+            <section id="fr-accueil">
+                <h2>🏠 1. Accueil & Dashboard</h2>
+                <div class="image-block">
+                    <img src="images/image_0.jpg" alt="Accueil">
+                    <h4 class="options-title">Détail des options de l'écran d'accueil :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">Objectif Hebdomadaire (Jauge circulaire) :</span> Affiche l'objectif de lecture ou de mémorisation fixé pour la semaine.</li>
+                        <li><span class="highlight">Bouton COMMENCER :</span> Ce bouton vous permet d'ouvrir directement la page d'accueil (Mushaf) pour commencer votre lecture.</li>
+                        <li><span class="highlight">📖 Mushaf :</span> Accès direct au texte sacré pour une lecture fluide et immersive.</li>
+                        <li><span class="highlight">⭐ Favoris :</span> Retrouvez ici toutes les sourates et les versets que vous avez marqués pour un accès rapide.</li>
+                        <li><span class="highlight">🕌 Prières :</span> Consultez les horaires de prière en temps réel et accédez aux paramètres de localisation.</li>
+                        <li><span class="highlight">🎯 Hifd :</span> Votre espace dédié à la mémorisation, regroupant vos sessions de masquage et votre suivi.</li>
+                        <li><span class="highlight">⚙️ Réglages :</span> Personnalisez l'apparence, les polices, les traductions et les options audio de l'application.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="fr-mushaf">
+                <h2>📖 2. Mushaf</h2>
+                <div class="image-block">
+                    <img src="images/image_1.jpg" alt="Mushaf">
+                    <h4 class="options-title">Détail des options de l'interface Mushaf :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">🕌 Bandeau de Prochaine Prière :</span> Situé en haut, il indique le nom de la prochaine prière et le compte à rebours avant l'Adhan.</li>
+                        <li><span class="highlight">📊 Cumul de mémorisation :</span> Affiche le nombre de jours consécutifs où vous avez pratiqué votre mémorisation (votre série actuelle).</li>
+                        <li><span class="highlight">☀️/🌙 Icône Jour/Nuit :</span> Permet de basculer instantanément l'interface entre le thème clair (jour) et le thème sombre (nuit).</li>
+                        <li><span class="highlight">📖 Bannière Continuer la lecture :</span> Affiche le nom de la dernière sourate lue pour un accès direct.</li>
+                        <li><span class="highlight">🎯 Objectif de la semaine :</span> Un rappel de votre engagement hebdomadaire pour rester motivé.</li>
+                        <li><span class="highlight">Liste des Sourates/Juz :</span> L'index principal pour naviguer facilement vers n'importe quelle sourate.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="fr-lecture">
+                <h2>📑 3. Page de Lecture</h2>
+                <div class="image-block">
+                    <img src="images/image_2.jpg" alt="Lecture">
+                    <h4 class="options-title">Détail des options de l'environnement de lecture :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">☁️ Icône Audio (Nuage) :</span> Permet de télécharger la récitation audio complète de la sourate courante pour l'écouter sans connexion internet.</li>
+                        <li><span class="highlight">📜 Icône Mode Texte (Lignes) :</span> Bascule l'affichage entre le mode "Mushaf classique" (page complète) et le mode "Verset par Verset".</li>
+                        <li><span class="highlight">☀️/🌙 Icône Thème (Soleil) :</span> Change la couleur de fond de la page de lecture (beige classique, sombre, etc.) pour un confort visuel optimal.</li>
+                        <li><span class="highlight">Barre de Lecture (Play, Précédent, Suivant) :</span> Contrôles multimédias classiques pour lancer ou mettre en pause la récitation du Qari.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="fr-prieres">
+                <h2>🕌 4. Prières & Localisation</h2>
+                <div class="image-block">
+                    <img src="images/image_12.jpg" alt="Localisation">
+                    <h4 class="options-title">Détail des options de Localisation :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">📍 Carte Interactive :</span> Visualise votre position géographique actuelle utilisée pour le calcul des horaires.</li>
+                        <li><span class="highlight">Bouton de Géolocalisation (Cible) :</span> Force le GPS du téléphone à détecter automatiquement votre ville exacte.</li>
+                        <li><span class="highlight">☀️/🌙 Mode Jour/Nuit :</span> Permet de basculer l'interface entre le thème clair et sombre pour un meilleur confort visuel.</li>
+                        <li><span class="highlight">🔊 Son de l'Adhan :</span> Accédez aux paramètres pour choisir la voix du Muezzin et tester le volume de l'appel à la prière.</li>
+                        <li><span class="highlight">📅 Horaires du jour :</span> Affiche la grille complète des horaires pour la journée en cours selon votre position.</li>
+                        <li><span class="highlight">Cloches de Notification :</span> Icônes à côté de chaque prière pour activer l'Adhan complet, une simple notification, ou désactiver l'alerte.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_4.jpg" alt="Configuration">
+                    <h4 class="options-title">Détail des options de Configuration des Horaires :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">Me géolocaliser :</span> Utilise le GPS de votre appareil pour mettre à jour instantanément votre position et vos horaires.</li>
+                        <li><span class="highlight">Localisation manuelle :</span> Vous permet de saisir manuellement votre ville si vous ne souhaitez pas activer le GPS.</li>
+                        <li><span class="highlight">⚙️ Méthode de calcul :</span> Liste déroulante pour choisir la convention islamique (Ministère des Habous, ISNA, Ligue Mondiale Musulmane, etc.).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="fr-hifz">
+                <h2>🎯 5. Mémorisation (Hifz)</h2>
+                <div class="image-block">
+                    <img src="images/image_5.jpg" alt="Hifz">
+                    <h4 class="options-title">Détail des options de configuration du Hifz :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">🏆 Trophées et Badges :</span> Accès direct à vos récompenses et à votre progression globale de mémorisation.</li>
+                        <li><span class="highlight">☀️/🌙 Mode Jour/Nuit :</span> Permet de basculer l'interface pour un confort visuel optimal pendant l'apprentissage.</li>
+                        <li><span class="highlight">🕒 Session :</span> Indique le temps passé sur votre session de mémorisation actuelle.</li>
+                        <li><span class="highlight">📈 Progression :</span> Barre visuelle affichant votre avancement dans la mémorisation de la sourate choisie.</li>
+                        <li><span class="highlight">📖 Choix de la Sourate :</span> Menu déroulant pour sélectionner la sourate que vous souhaitez travailler.</li>
+                        <li><span class="highlight">🔢 Plage de versets :</span> Définissez précisément le verset de début et le verset de fin pour votre séance d'apprentissage.</li>
+                        <li><span class="highlight">▶️ Bouton Démarrer :</span> Lance la session active avec le mode masquage selon vos réglages.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_13.jpg" alt="Préparation">
+                    <h4 class="options-title">Détail des options de Préparation au Hifz :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">☁️ Icône Audio (Nuage) :</span> Permet de télécharger la récitation audio complète de la sourate courante pour l'écouter sans connexion internet.</li>
+                        <li><span class="highlight">📜 Icône Mode Texte (Lignes) :</span> Bascule l'affichage entre le mode "Mushaf classique" (page complète) et le mode "Verset par Verset".</li>
+                        <li><span class="highlight">👁️ Bouton Masquage/Démasquage :</span> Permet de cacher ou révéler instantanément les versets pour tester votre mémoire.</li>
+                        <li><span class="highlight">⭐ Enregistrer la mémorisation :</span> Permet d'enregistrer officiellement les versets que vous venez de mémoriser pour mettre à jour vos statistiques et votre progression.</li>
+                        <li><span class="highlight">☀️/🌙 Icône Thème (Soleil) :</span> Change la couleur de fond de la page de lecture (beige classique, sombre, etc.) pour un confort visuel optimal.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="fr-stats">
+                <h2>📊 6. Statistiques & Trophées</h2>
+                <div class="image-block">
+                    <img src="images/image_8.jpg" alt="Stats">
+                    <h4 class="options-title">Détail des options de Statistiques (Séries) :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">📊 Progression globale :</span> Visualisation du pourcentage total de mémorisation accompli sur l'ensemble du Coran.</li>
+                        <li><span class="highlight">📅 Activité hebdomadaire :</span> Un graphique détaillant votre temps d'utilisation jour après jour pour la semaine en cours.</li>
+                        <li><span class="highlight">📈 Avancement par sourate :</span> État précis de la mémorisation pour chaque sourate, indiquant le nombre de versets maîtrisés par rapport au total.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_9.jpg" alt="Badges">
+                    <h4 class="options-title">Détail des options des Trophées (Badges) :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">Badges de Volume :</span> Trophées débloqués en fonction de la quantité lue (ex: 1 Juz complété, 15 Juz, Coran entier).</li>
+                        <li><span class="highlight">Badges de Régularité :</span> Trophées gagnés en maintenant des séries de 7, 30, ou 90 jours.</li>
+                        <li><span class="highlight">Badges Spéciaux :</span> Défis uniques pour récompenser vos habitudes :
+                            <ul>
+                                <li><span class="highlight">Premier Pas :</span> Débloqué dès votre première session de mémorisation terminée.</li>
+                                <li><span class="highlight">Cavalier du Fajr :</span> Débloqué si vous terminez votre session au moment de la prière du Fajr.</li>
+                                <li><span class="highlight">Précision Ultime :</span> Débloqué lorsque vous obtenez un score de 100% lors d'un test de mémorisation en mode texte masqué.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="fr-reglages">
+                <h2>⚙️ 7. Réglages</h2>
+                <div class="image-block">
+                    <img src="images/image_10.jpg" alt="Reglages 1">
+                    <h4 class="options-title">Détail des Paramètres d'Affichage :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">⏩ Vitesse de lecture :</span> Permet d'accélérer ou de ralentir le débit de la récitation audio selon votre niveau de compréhension.</li>
+                        <li><span class="highlight">🔁 Répétition du verset :</span> Définit le nombre de répétitions automatiques pour chaque verset pendant la lecture.</li>
+                        <li><span class="highlight">🎤 Choix du récitateur :</span> Liste des Qaris disponibles pour la récitation audio.</li>
+                        <li><span class="highlight">🌍 Langue d'application :</span> Permet de changer la langue de l'interface complète (Français, Arabe, Anglais).</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_11.jpg" alt="Reglages 2">
+                    <h4 class="options-title">Détail des Options Avancées :</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">✒️ Style d'écriture :</span> Permet de choisir la calligraphie (Uthmani, Indo-Pak.) pour un confort de lecture optimal.</li>
+                        <li><span class="highlight">🔔 Rappel quotidien Hifz :</span> Configurez une notification personnalisée pour ne jamais oublier votre séance de mémorisation.</li>
+                        <li><span class="highlight">🕌 Paramétrage notification prière :</span> Accès complet au réglage de l'Adhan et des alertes pour chaque prière de la journée.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Quran Kareem Hifd v1.0 - Qu'Allah accepte vos efforts.</p></footer>
+    </div>
+
+    <!-- =========================================================================
+         SECTION ENGLISH (FULL DETAILS RESTORED)
+         ========================================================================= -->
+    <div id="content-en" class="lang-content">
+        <header>
+            <h1>Quran Kareem Hifd v1.0</h1>
+            <p>Complete user manual for your memorization and reading</p>
+        </header>
+        <nav>
+            <a href="#en-accueil">Home</a>
+            <a href="#en-mushaf">Mushaf</a>
+            <a href="#en-lecture">Reading</a>
+            <a href="#en-prieres">Prayers</a>
+            <a href="#en-hifz">Hifz</a>
+            <a href="#en-stats">Stats</a>
+            <a href="#en-reglages">Settings</a>
+        </nav>
+        <main>
+            <section id="en-accueil">
+                <h2>🏠 1. Home & Dashboard</h2>
+                <div class="image-block">
+                    <img src="images/image_0.jpg" alt="Home">
+                    <h4 class="options-title">Details of the home screen options:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">Weekly Goal (Circular gauge):</span> Displays the reading or memorization goal set for the week.</li>
+                        <li><span class="highlight">START Button:</span> This button allows you to directly open the homepage (Mushaf) to start your reading.</li>
+                        <li><span class="highlight">📖 Mushaf:</span> Direct access to the sacred text for a smooth and immersive reading experience.</li>
+                        <li><span class="highlight">⭐ Favorites:</span> Find here all the surahs and verses you have marked for quick access.</li>
+                        <li><span class="highlight">🕌 Prayers:</span> Check real-time prayer schedules and access location settings.</li>
+                        <li><span class="highlight">🎯 Hifz:</span> Your dedicated memorization space, bringing together your masking sessions and tracking.</li>
+                        <li><span class="highlight">⚙️ Settings:</span> Customize the look, fonts, translations, and audio options of the application.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="en-mushaf">
+                <h2>📖 2. Mushaf</h2>
+                <div class="image-block">
+                    <img src="images/image_1.jpg" alt="Mushaf">
+                    <h4 class="options-title">Details of the Mushaf interface options:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">🕌 Next Prayer Banner:</span> Located at the top, it indicates the name of the next prayer and the countdown before the Adhan.</li>
+                        <li><span class="highlight">📊 Memorization Total:</span> Displays the number of consecutive days you have practiced your memorization (your current streak).</li>
+                        <li><span class="highlight">☀️/🌙 Day/Night Icon:</span> Allows you to instantly switch the interface between light (day) and dark (night) themes.</li>
+                        <li><span class="highlight">📖 Continue Reading Banner:</span> Displays the name of the last surah read for direct access.</li>
+                        <li><span class="highlight">🎯 Weekly Goal:</span> A reminder of your weekly commitment to stay motivated.</li>
+                        <li><span class="highlight">Surah/Juz List:</span> The main index to easily navigate to any surah.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="en-lecture">
+                <h2>📑 3. Reading Page</h2>
+                <div class="image-block">
+                    <img src="images/image_2.jpg" alt="Reading">
+                    <h4 class="options-title">Details of the reading environment options:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">☁️ Audio Icon (Cloud):</span> Allows you to download the complete audio recitation of the current surah for offline listening.</li>
+                        <li><span class="highlight">📜 Text Mode Icon (Lines):</span> Switches the display between "Classic Mushaf" (full page) and "Verse by Verse" mode.</li>
+                        <li><span class="highlight">☀️/🌙 Theme Icon (Sun):</span> Changes the background color of the reading page (classic beige, dark, etc.) for optimal visual comfort.</li>
+                        <li><span class="highlight">Playback Bar (Play, Prev, Next):</span> Standard media controls to start or pause the Qari's recitation.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="en-prieres">
+                <h2>🕌 4. Prayers & Location</h2>
+                <div class="image-block">
+                    <img src="images/image_12.jpg" alt="Location">
+                    <h4 class="options-title">Details of Location options:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">📍 Interactive Map:</span> Visualizes your current geographical position used for calculating times.</li>
+                        <li><span class="highlight">Geolocation Button (Target):</span> Forces the phone's GPS to automatically detect your exact city.</li>
+                        <li><span class="highlight">☀️/🌙 Day/Night Mode:</span> Allows switching between light and dark themes for better visual comfort.</li>
+                        <li><span class="highlight">🔊 Adhan Sound:</span> Access settings to choose the Muezzin's voice and test the prayer call volume.</li>
+                        <li><span class="highlight">📅 Daily Schedule:</span> Displays the complete grid of schedules for the current day according to your position.</li>
+                        <li><span class="highlight">Notification Bells:</span> Icons next to each prayer to enable full Adhan, a simple notification, or disable the alert.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_4.jpg" alt="Configuration">
+                    <h4 class="options-title">Details of Schedule Configuration options:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">Geolocate me:</span> Uses your device's GPS to instantly update your position and schedules.</li>
+                        <li><span class="highlight">Manual location:</span> Allows you to manually enter your city if you do not wish to enable GPS.</li>
+                        <li><span class="highlight">⚙️ Calculation Method:</span> Drop-down menu to choose the Islamic convention (Habous, ISNA, Muslim World League, etc.).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="en-hifz">
+                <h2>🎯 5. Memorization (Hifz)</h2>
+                <div class="image-block">
+                    <img src="images/image_5.jpg" alt="Hifz">
+                    <h4 class="options-title">Details of Hifz configuration options:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">🏆 Trophies and Badges:</span> Direct access to your rewards and global memorization progress.</li>
+                        <li><span class="highlight">☀️/🌙 Day/Night Mode:</span> Switch interface for optimal visual comfort during learning.</li>
+                        <li><span class="highlight">🕒 Session:</span> Indicates the time spent on your current memorization session.</li>
+                        <li><span class="highlight">📈 Progress:</span> Visual bar showing your progress in memorizing the chosen surah.</li>
+                        <li><span class="highlight">📖 Surah Choice:</span> Drop-down menu to select the surah you want to work on.</li>
+                        <li><span class="highlight">🔢 Verse Range:</span> Precisely define the start verse and end verse for your learning session.</li>
+                        <li><span class="highlight">▶️ Start Button:</span> Launches the active session with masking mode according to your settings.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_13.jpg" alt="Prep">
+                    <h4 class="options-title">Details of Hifz Preparation options:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">☁️ Audio Icon (Cloud):</span> Allows downloading audio for offline listening.</li>
+                        <li><span class="highlight">📜 Text Mode Icon (Lines):</span> Toggle between Mushaf and Verse-by-Verse.</li>
+                        <li><span class="highlight">👁️ Mask/Unmask Button:</span> Instantly hide or reveal verses to test your memory.</li>
+                        <li><span class="highlight">⭐ Save Memorization:</span> Officially record verses you have memorized to update your stats.</li>
+                        <li><span class="highlight">☀️/🌙 Theme Icon (Sun):</span> Background color toggle for visual comfort.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="en-stats">
+                <h2>📊 6. Statistics & Trophies</h2>
+                <div class="image-block">
+                    <img src="images/image_8.jpg" alt="Stats">
+                    <h4 class="options-title">Details of Statistics options (Streaks):</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">📊 Global Progress:</span> Visualizes the total percentage of memorization completed across the entire Quran.</li>
+                        <li><span class="highlight">📅 Weekly Activity:</span> A graph detailing your usage time day by day for the current week.</li>
+                        <li><span class="highlight">📈 Progress by Surah:</span> Precise state of memorization for each surah, indicating the number of verses mastered.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_9.jpg" alt="Badges">
+                    <h4 class="options-title">Details of Trophy options (Badges):</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">Volume Badges:</span> Trophies unlocked based on the quantity read (e.g., 1 Juz, 15 Juz, full Quran).</li>
+                        <li><span class="highlight">Regularity Badges:</span> Trophies earned by maintaining streaks of 7, 30, or 90 days.</li>
+                        <li><span class="highlight">Special Badges:</span> Unique challenges to reward your habits:
+                            <ul>
+                                <li><span class="highlight">First Step:</span> Unlocked after your first completed memorization session.</li>
+                                <li><span class="highlight">Fajr Rider:</span> Unlocked if you complete your session at the time of Fajr prayer.</li>
+                                <li><span class="highlight">Ultimate Precision:</span> Unlocked when you achieve a 100% score during a test in masked mode.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="en-reglages">
+                <h2>⚙️ 7. Settings</h2>
+                <div class="image-block">
+                    <img src="images/image_10.jpg" alt="Settings 1">
+                    <h4 class="options-title">Details of Display Parameters:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">⏩ Playback Speed:</span> Speed up or slow down audio recitation according to your understanding level.</li>
+                        <li><span class="highlight">🔁 Verse Repetition:</span> Sets the number of automatic repetitions for each verse during playback.</li>
+                        <li><span class="highlight">🎤 Reciter Choice:</span> List of available Qaris for audio recitation.</li>
+                        <li><span class="highlight">🌍 App Language:</span> Switch the entire interface language (French, Arabic, English).</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_11.jpg" alt="Settings 2">
+                    <h4 class="options-title">Details of Advanced Options:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">✒️ Writing Style:</span> Choose calligraphy (Uthmani, Indo-Pak.) for optimal reading comfort.</li>
+                        <li><span class="highlight">🔔 Daily Hifz Reminder:</span> Configure a custom notification to never forget your memorization session.</li>
+                        <li><span class="highlight">🕌 Prayer Notification Settings:</span> Full access to Adhan and alert settings for every prayer of the day.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Quran Kareem Hifd v1.0 - May Allah accept your efforts.</p></footer>
+    </div>
+
+    <!-- =========================================================================
+         SECTION ARABE (FULL DETAILS RESTORED)
+         ========================================================================= -->
+    <div id="content-ar" class="lang-content">
+        <header>
+            <h1>قرآن كريم حفظ v1.0</h1>
+            <p>دليل المستخدم الكامل لحفظك وقراءتك للقرآن الكريم</p>
+        </header>
+        <nav>
+            <a href="#ar-accueil">الرئيسية</a>
+            <a href="#ar-mushaf">المصحف</a>
+            <a href="#ar-lecture">القراءة</a>
+            <a href="#ar-prieres">الصلوات</a>
+            <a href="#ar-hifz">الحفظ</a>
+            <a href="#ar-stats">الإحصائيات</a>
+            <a href="#ar-reglages">الإعدادات</a>
+        </nav>
+        <main>
+            <section id="ar-accueil">
+                <h2>🏠 1. الصفحة الرئيسية ولوحة التحكم</h2>
+                <div class="image-block">
+                    <img src="images/image_0.jpg" alt="الرئيسية">
+                    <h4 class="options-title">تفاصيل خيارات الشاشة الرئيسية:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">الهدف الأسبوعي (المؤشر الدائري):</span> يعرض هدف القراءة أو الحفظ المحدد للأسبوع.</li>
+                        <li><span class="highlight">زر ابدأ:</span> يتيح لك هذا الزر فتح صفحة المصحف مباشرة لبدء القراءة.</li>
+                        <li><span class="highlight">📖 المصحف:</span> وصول مباشر للنص الشريف لقراءة سلسة وغامرة.</li>
+                        <li><span class="highlight">⭐ المفضلة:</span> تجد هنا جميع السور والآيات التي قمت بتحديدها للوصول السريع.</li>
+                        <li><span class="highlight">🕌 الصلوات:</span> عرض مواقيت الصلاة في الوقت الفعلي والوصول إلى إعدادات الموقع.</li>
+                        <li><span class="highlight">🎯 الحفظ:</span> مساحتك الخاصة بالمذاكرة والحفظ، وتضم جلسات الإخفاء والمتابعة.</li>
+                        <li><span class="highlight">⚙️ الإعدادات:</span> تخصيص المظهر، الخطوط، الترجمات وخيارات الصوت في التطبيق.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ar-mushaf">
+                <h2>📖 2. المصحف</h2>
+                <div class="image-block">
+                    <img src="images/image_1.jpg" alt="المصحف">
+                    <h4 class="options-title">تفاصيل خيارات واجهة المصحف:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">🕌 شريط الصلاة القادمة:</span> في الأعلى، يوضح اسم الصلاة التالية والعد التنازلي للأذان.</li>
+                        <li><span class="highlight">📊 تراكم الحفظ:</span> يعرض عدد الأيام المتتالية التي مارست فيها الحفظ (سلسلتك الحالية).</li>
+                        <li><span class="highlight">☀️/🌙 أيقونة النهار/الليل:</span> للتبديل الفوري بين المظهر الفاتح (النهاري) والمظهر الداكن (الليلي).</li>
+                        <li><span class="highlight">📖 بانر متابعة القراءة:</span> يعرض اسم آخر سورة قرأتها للوصول السريع إليها.</li>
+                        <li><span class="highlight">🎯 هدف الأسبوع:</span> تذكير بالتزامك الأسبوعي للحفاظ على الحماس.</li>
+                        <li><span class="highlight">قائمة السور/الأجزاء:</span> الفهرس الرئيسي للتنقل بسهولة نحو أي سورة.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ar-lecture">
+                <h2>📑 3. صفحة القراءة</h2>
+                <div class="image-block">
+                    <img src="images/image_2.jpg" alt="القراءة">
+                    <h4 class="options-title">تفاصيل خيارات بيئة القراءة:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">☁️ أيقونة الصوت (السحابة):</span> تتيح تحميل التلاوة الصوتية الكاملة للسورة الحالية للاستماع بدون إنترنت.</li>
+                        <li><span class="highlight">📜 أيقونة وضع النص (الأسطر):</span> تبديل العرض بين "المصحف الكلاسيكي" ووضع "آية بآية".</li>
+                        <li><span class="highlight">☀️/🌙 أيقونة السمات (الشمس):</span> تغيير لون خلفية صفحة القراءة لراحة بصرية مثالية.</li>
+                        <li><span class="highlight">شريط التشغيل:</span> أزرار التحكم التقليدية لبدء أو إيقاف تلاوة القارئ.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ar-prieres">
+                <h2>🕌 4. الصلوات والموقع</h2>
+                <div class="image-block">
+                    <img src="images/image_12.jpg" alt="الموقع">
+                    <h4 class="options-title">تفاصيل خيارات الموقع الجغرافي:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">📍 الخريطة التفاعلية:</span> تعرض موقعك الحالي المستخدم لحساب المواقيت.</li>
+                        <li><span class="highlight">زر تحديد الموقع (الهدف):</span> يجبر نظام GPS على اكتشاف مدينتك الحالية بدقة وتلقائية.</li>
+                        <li><span class="highlight">☀️/🌙 وضع النهار/الليل:</span> تبديل السمات لراحة العين أثناء الاستخدام.</li>
+                        <li><span class="highlight">🔊 صوت الأذان:</span> إعدادات لاختيار صوت المؤذن واختبار مستوى صوت النداء.</li>
+                        <li><span class="highlight">📅 مواقيت اليوم:</span> عرض الجدول الكامل لمواقيت صلوات اليوم حسب موقعك.</li>
+                        <li><span class="highlight">أجراس التنبيه:</span> أيقونات بجانب كل صلاة لتفعيل الأذان، أو تنبيه بسيط، أو الإلغاء.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_4.jpg" alt="الإعدادات">
+                    <h4 class="options-title">تفاصيل خيارات إعدادات المواقيت:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">تحديد موقعي:</span> استخدام GPS لتحديث الموقع والمواقيت فوراً.</li>
+                        <li><span class="highlight">الموقع اليدوي:</span> يتيح لك كتابة اسم مدينتك يدوياً إذا كنت لا ترغب بتفعيل GPS.</li>
+                        <li><span class="highlight">⚙️ طريقة الحساب:</span> قائمة لاختيار المعيار الإسلامي المتبع (الأوقاف، ISNA، إلخ).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ar-hifz">
+                <h2>🎯 5. الحفظ والمراجعة</h2>
+                <div class="image-block">
+                    <img src="images/image_5.jpg" alt="الحفظ">
+                    <h4 class="options-title">تفاصيل خيارات إعدادات الحفظ:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">🏆 الأوسمة والجوائز:</span> وصول مباشر لمكافآتك وتقدمك العام في الحفظ.</li>
+                        <li><span class="highlight">☀️/🌙 وضع النهار/الليل:</span> تبديل الواجهة لراحة بصرية أثناء التعلم.</li>
+                        <li><span class="highlight">🕒 الجلسة:</span> توضح الوقت المستغرق في جلسة الحفظ الحالية.</li>
+                        <li><span class="highlight">📈 التقدم:</span> شريط مرئي يوضح مدى تقدمك في حفظ السورة المختارة.</li>
+                        <li><span class="highlight">📖 اختيار السورة:</span> قائمة لاختيار السورة التي تود العمل عليها.</li>
+                        <li><span class="highlight">🔢 نطاق الآيات:</span> تحديد دقيق لآية البداية وآية النهاية لجلسة التعلم.</li>
+                        <li><span class="highlight">▶️ زر البدء:</span> يبدأ الجلسة النشطة مع وضع الإخفاء حسب إعداداتك.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_13.jpg" alt="التحضير">
+                    <h4 class="options-title">تفاصيل خيارات التحضير للحفظ:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">☁️ أيقونة الصوت (السحابة):</span> تحميل التلاوة للاستماع بدون اتصال.</li>
+                        <li><span class="highlight">📜 أيقونة وضع النص:</span> التبديل بين صفحة المصحف الكاملة وعرض الآيات منفصلة.</li>
+                        <li><span class="highlight">👁️ زر الإخفاء/الإظهار:</span> إخفاء الآيات أو إظهارها فوراً لاختبار قوة حفظك.</li>
+                        <li><span class="highlight">⭐ تسجيل الحفظ:</span> حفظ الآيات التي أتممتها رسمياً لتحديث إحصائياتك.</li>
+                        <li><span class="highlight">☀️/🌙 أيقونة السمات:</span> تبديل لون الخلفية لراحة بصرية مثالية.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ar-stats">
+                <h2>📊 6. الإحصائيات والأوسمة</h2>
+                <div class="image-block">
+                    <img src="images/image_8.jpg" alt="الإحصائيات">
+                    <h4 class="options-title">تفاصيل خيارات الإحصائيات (السلاسل):</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">📊 التقدم الإجمالي:</span> عرض النسبة المئوية لإجمالي الحفظ من القرآن كاملاً.</li>
+                        <li><span class="highlight">📅 النشاط الأسبوعي:</span> رسم بياني يوضح وقت استخدامك يوماً بيوم لهذا الأسبوع.</li>
+                        <li><span class="highlight">📈 التقدم حسب السورة:</span> حالة دقيقة لكل سورة توضح عدد الآيات المتقنة.</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_9.jpg" alt="الأوسمة">
+                    <h4 class="options-title">تفاصيل خيارات الجوائز (الأوسمة):</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">أوسمة الكمية:</span> جوائز تفتح حسب قدر القراءة (مثلاً: جزء واحد، 15 جزءاً، الختمة).</li>
+                        <li><span class="highlight">أوسمة الاستمرارية:</span> جوائز تمنح عند الحفاظ على سلاسل أيام (7، 30، أو 90 يوماً).</li>
+                        <li><span class="highlight">الأوسمة الخاصة:</span> تحديات فريدة لمكافأة عاداتك:
+                            <ul>
+                                <li><span class="highlight">الخطوة الأولى:</span> يفتح عند إتمام أول جلسة حفظ لك.</li>
+                                <li><span class="highlight">فارس الفجر:</span> يفتح إذا أتممت جلستك في وقت صلاة الفجر.</li>
+                                <li><span class="highlight">الدقة المطلقة:</span> يفتح عند الحصول على درجة 100% في اختبار وضع الإخفاء.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="ar-reglages">
+                <h2>⚙️ 7. الإعدادات</h2>
+                <div class="image-block">
+                    <img src="images/image_10.jpg" alt="الإعدادات 1">
+                    <h4 class="options-title">تفاصيل إعدادات العرض:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">⏩ سرعة القراءة:</span> تسريع أو إبطاء التلاوة حسب مستوى استيعابك.</li>
+                        <li><span class="highlight">🔁 تكرار الآية:</span> تحديد عدد مرات التكرار التلقائي لكل آية أثناء القراءة.</li>
+                        <li><span class="highlight">🎤 اختيار القارئ:</span> قائمة القراء المتاحين للتلاوة الصوتية.</li>
+                        <li><span class="highlight">🌍 لغة التطبيق:</span> تغيير لغة الواجهة بالكامل (فرنسي، عربي، إنجليزي).</li>
+                    </ul>
+                </div>
+                <div class="image-block">
+                    <img src="images/image_11.jpg" alt="الإعدادات 2">
+                    <h4 class="options-title">تفاصيل الخيارات المتقدمة:</h4>
+                    <ul class="options-list">
+                        <li><span class="highlight">✒️ نمط الخط:</span> اختيار نوع الخط (عثماني، إندو-باك) لراحة مثالية في القراءة.</li>
+                        <li><span class="highlight">🔔 التذكير اليومي:</span> ضبط إشعار مخصص لتذكيرك بجلسة الحفظ اليومية.</li>
+                        <li><span class="highlight">🕌 إعدادات تنبيهات الصلاة:</span> تحكم كامل في صوت الأذان والتنبيهات لكل صلاة.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 قرآن كريم حفظ v1.0 - تقبل الله جهودكم.</p></footer>
+    </div>
+
+    <script>
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+            document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('visible'));
+            document.getElementById('content-' + lang).classList.add('visible');
+            const htmlTag = document.getElementById('main-html');
+            if (lang === 'ar') {
+                htmlTag.setAttribute('dir', 'rtl');
+                htmlTag.setAttribute('lang', 'ar');
+            } else {
+                htmlTag.setAttribute('dir', 'ltr');
+                htmlTag.setAttribute('lang', lang);
+            }
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
