@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,20 +8,30 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --primary-green: #064e3b; /* Vert forêt de l'icône */
-            --accent-gold: #fbbf24;   /* Or de l'icône */
+            --primary-green: #064e3b;
+            /* Vert forêt de l'icône */
+            --accent-gold: #fbbf24;
+            /* Or de l'icône */
             --bg-dark: #020617;
         }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-dark);
             color: #f8fafc;
             overflow-x: hidden;
         }
-        h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+        }
 
         .gold-glow {
             box-shadow: 0 0 30px rgba(251, 191, 36, 0.2);
@@ -44,8 +55,13 @@
         }
 
         @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(100px, 50px) scale(1.2); }
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(100px, 50px) scale(1.2);
+            }
         }
 
         .glass {
@@ -63,10 +79,12 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="hero-blob top-[-100px] left-[-100px]"></div>
-    <div class="hero-blob bottom-[-200px] right-[-100px]" style="background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);"></div>
+    <div class="hero-blob bottom-[-200px] right-[-100px]"
+        style="background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);"></div>
 
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 glass py-4 border-b border-white/5">
@@ -74,17 +92,22 @@
             <div class="flex items-center space-x-4">
                 <img src="icone.png" alt="Logo" class="w-12 h-12 rounded-xl shadow-lg border border-white/10">
                 <div class="flex flex-col">
-                    <span class="font-bold text-xl leading-none">Quran Kareem <span class="text-amber-400">Hifd</span></span>
-                    <span class="text-[10px] uppercase tracking-widest text-amber-500/80 font-bold mt-1">L'Excellence Spirituelle</span>
+                    <span class="font-bold text-xl leading-none">Quran Kareem <span
+                            class="text-amber-400">Hifd</span></span>
+                    <span class="text-[10px] uppercase tracking-widest text-amber-500/80 font-bold mt-1">L'Excellence
+                        Spirituelle</span>
                 </div>
             </div>
             <div class="hidden md:flex space-x-10 text-sm font-black uppercase tracking-widest">
                 <a href="#experience" class="hover:text-amber-400 transition-colors">L'App</a>
-                <a href="MANUEL_UTILISATEUR.html" class="hover:text-amber-400 transition-colors text-gray-400" target="_blank">Guide</a>
+                <a href="#galerie" class="hover:text-amber-400 transition-colors text-amber-300">Galerie</a>
+                <a href="MANUEL_UTILISATEUR.html" class="hover:text-amber-400 transition-colors text-gray-400"
+                    target="_blank">Guide</a>
                 <a href="#privacy" class="hover:text-amber-400 transition-colors text-gray-400">Vie Privée</a>
                 <a href="#contact" class="hover:text-amber-400 transition-colors text-gray-400">Contact</a>
             </div>
-            <a href="https://play.google.com/store/apps/details?id=com.chana.quranhifd" class="bg-amber-500 hover:bg-amber-600 text-black px-7 py-3 rounded-full text-sm font-black transition transform hover:scale-105 shadow-xl shadow-amber-500/20">
+            <a href="https://play.google.com/store/apps/details?id=com.chana.quranhifd"
+                class="bg-amber-500 hover:bg-amber-600 text-black px-7 py-3 rounded-full text-sm font-black transition transform hover:scale-105 shadow-xl shadow-amber-500/20">
                 TÉLÉCHARGER
             </a>
         </div>
@@ -94,24 +117,30 @@
     <section class="relative pt-56 pb-32 px-6">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div class="text-left">
-                <div class="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-4 py-2 mb-8">
-                    <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Élu Meilleure App de Mémorisation 2026</span>
+                <div
+                    class="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-4 py-2 mb-8">
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Élu Meilleure App de
+                        Mémorisation 2026</span>
                 </div>
                 <h1 class="text-6xl md:text-8xl font-bold mb-8 tracking-tighter leading-[0.9]">
                     Gravez la Lumière <br> <span class="gradient-gold">Dans Votre Cœur</span>
                 </h1>
                 <p class="text-xl text-gray-400 mb-12 leading-relaxed max-w-xl">
-                    Découvrez une immersion totale dans le Saint Coran. Conçue pour ceux qui cherchent la perfection dans leur Hifz et leur récitation.
+                    Découvrez une immersion totale dans le Saint Coran. Conçue pour ceux qui cherchent la perfection
+                    dans leur Hifz et leur récitation.
                 </p>
-            <div class="flex flex-col sm:flex-row gap-6">
-                <a href="https://play.google.com/store/apps/details?id=com.chana.quranhifd" class="transition transform hover:scale-105">
-                    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" alt="Disponible sur Google Play" class="w-64">
-                </a>
-            </div>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <a href="https://play.google.com/store/apps/details?id=com.chana.quranhifd"
+                        class="transition transform hover:scale-105">
+                        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png"
+                            alt="Disponible sur Google Play" class="w-64">
+                    </a>
+                </div>
             </div>
             <div class="relative flex justify-center">
                 <div class="app-icon-frame animate-[float_6s_ease-in-out_infinite]">
-                    <img src="icone.png" alt="Quran Kareem Hifd Icon" class="w-72 h-72 md:w-96 md:h-96 rounded-[2rem] shadow-2xl">
+                    <img src="icone.png" alt="Quran Kareem Hifd Icon"
+                        class="w-72 h-72 md:w-96 md:h-96 rounded-[2rem] shadow-2xl">
                     <div class="absolute -bottom-10 -right-10 glass p-6 rounded-3xl gold-glow hidden md:block">
                         <p class="text-amber-400 font-bold text-2xl">4.9/5</p>
                         <p class="text-xs uppercase tracking-widest text-gray-400">Note moyenne</p>
@@ -126,30 +155,280 @@
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col md:flex-row items-center gap-16">
                 <div class="flex-1">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Une Expérience <span class="text-amber-400">Sacrée</span></h2>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Une Expérience <span
+                            class="text-amber-400">Sacrée</span></h2>
                     <p class="text-gray-400 text-lg mb-8 leading-relaxed">
-                        L'application Quran Kareem Hifd a été pensée pour minimiser les distractions. Nous utilisons des tons sombres et des contrastes doux pour favoriser la concentration et la sérénité lors de votre apprentissage.
+                        L'application Quran Kareem Hifd a été pensée pour minimiser les distractions. Nous utilisons des
+                        tons sombres et des contrastes doux pour favoriser la concentration et la sérénité lors de votre
+                        apprentissage.
                     </p>
                     <ul class="space-y-4 mb-10">
                         <li class="flex items-center space-x-4">
-                            <span class="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400">✓</span>
+                            <span
+                                class="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400">✓</span>
                             <span class="font-semibold text-white">Interface "Neo-Luxe" sans distractions</span>
                         </li>
                         <li class="flex items-center space-x-4">
-                            <span class="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400">✓</span>
+                            <span
+                                class="w-6 h-6 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400">✓</span>
                             <span class="font-semibold text-white">Mémorisation visuelle optimisée</span>
                         </li>
                     </ul>
-                    <a href="https://play.google.com/store/apps/details?id=com.chana.quranhifd" class="inline-block transition transform hover:scale-105">
-                        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" alt="Disponible sur Google Play" class="w-48">
+                    <a href="https://play.google.com/store/apps/details?id=com.chana.quranhifd"
+                        class="inline-block transition transform hover:scale-105">
+                        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png"
+                            alt="Disponible sur Google Play" class="w-48">
                     </a>
                 </div>
                 <div class="flex-1 w-full flex justify-center">
-                    <img src="icone.png" alt="App Preview" class="w-64 h-64 md:w-80 md:h-80 rounded-[3rem] shadow-2xl gold-glow rotate-3">
+                    <img src="icone.png" alt="App Preview"
+                        class="w-64 h-64 md:w-80 md:h-80 rounded-[3rem] shadow-2xl gold-glow rotate-3">
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- App Screenshots Showcase Carousel Section (13 Affiches Nano Banana) -->
+    <section id="galerie" class="py-28 px-6 relative overflow-hidden bg-gradient-to-b from-transparent via-emerald-950/20 to-transparent">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <div class="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-5 py-2 mb-6">
+                <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Affiches Officielles • 13 Visuels Play Store</span>
+            </div>
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
+                Découvrez <span class="gradient-gold">Quran Kareem Hifd</span> en Images
+            </h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                Parcourez les affiches officielles présentant le Mushaf Tajweed, la méthode de mémorisation Hifz, les horaires de prières, le mode nuit et les widgets.
+            </p>
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="max-w-6xl mx-auto relative px-4 select-none" id="carousel-wrapper">
+            <!-- Carousel Controls Header -->
+            <div class="flex justify-between items-center mb-8 max-w-3xl mx-auto px-4">
+                <div class="glass px-5 py-2 rounded-full border border-amber-500/30 text-xs font-bold text-amber-400 flex items-center space-x-2 shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>AFFICHE <span id="carousel-current-index" class="text-white text-sm">01</span> / 13</span>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <button id="carousel-prev-btn" aria-label="Affiche précédente"
+                        class="w-12 h-12 rounded-full glass border border-amber-500/30 hover:border-amber-400 hover:bg-amber-500/20 flex items-center justify-center text-amber-400 hover:text-white transition transform active:scale-90 shadow-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <button id="carousel-pause-btn" aria-label="Mettre en pause l'autoplay"
+                        class="w-10 h-10 rounded-full glass border border-white/10 hover:border-amber-400 flex items-center justify-center text-gray-300 hover:text-white transition text-xs">
+                        <span id="pause-icon">⏸</span>
+                    </button>
+                    <button id="carousel-next-btn" aria-label="Affiche suivante"
+                        class="w-12 h-12 rounded-full glass border border-amber-500/30 hover:border-amber-400 hover:bg-amber-500/20 flex items-center justify-center text-amber-400 hover:text-white transition transform active:scale-90 shadow-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Viewport & Track (1 Single Central Image at a time) -->
+            <div class="relative overflow-hidden py-6 cursor-grab active:cursor-grabbing max-w-lg mx-auto" id="carousel-viewport">
+                <div class="flex items-center transition-transform duration-500 ease-out" id="carousel-track">
+                    <!-- Slide 0 : Votre Compagnon au Quotidien -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(0)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_home_all_cards_1786984303281.jpg" alt="Votre Compagnon au Quotidien" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">1 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 1 : Mémorisation du Coran -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(1)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_hifz_slide_1786933407462.jpg" alt="Mémorisation du Coran Hifz" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">2 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 : Règles de Tajweed & Mushaf HD -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(2)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_tajweed_nano_1786982398390.jpg" alt="Tajweed et Mushaf HD" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">3 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 : Lecture & Clarté Coran -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(3)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_quran_zoom_1786933342798.jpg" alt="Lecture et Clarté Sacrée" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">4 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4 : Mode Jour & Mode Nuit OLED -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(4)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_day_night_mode_1786992580638.jpg" alt="Mode Jour et Nuit OLED" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">5 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 5 : Horaires des Prières & Adhan -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(5)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_prayer_adhan_1786933568044.jpg" alt="Horaires des Prières et Adhan" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">6 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 6 : Widgets Horaires & Verset par Heure -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(6)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_widget_slide_1786933484108.jpg" alt="Widgets Horaires et Verset par Heure" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">7 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 7 : Boussole Qibla Précise -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(7)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_qiblah_slide_1786933923407.jpg" alt="Boussole Qibla" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">8 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 8 : Tasbih Numérique -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(8)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_single_tasbih_1786934819874.jpg" alt="Tasbih Numérique" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">9 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 9 : Invocations & Duaa -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(9)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_single_duaa_1786934959440.jpg" alt="Invocations et Duas" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">10 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 10 : Exégèse & Tafsir -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(10)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_single_tafsir_1786935136337.jpg" alt="Tafsir Al-Jalalayn" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">11 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 11 : Tasbih & Duas Combinés -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(11)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_tasbih_duaa_1786934031764.jpg" alt="Tasbih et Duas" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">12 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 12 : Feature Graphic -->
+                    <div class="carousel-slide flex-shrink-0 w-full flex justify-center px-4 transition-all duration-500">
+                        <div class="mockup-card glass p-2 md:p-3 rounded-[2.5rem] border border-amber-500/30 hover:border-amber-400/80 shadow-2xl shadow-emerald-950/80 w-full max-w-[340px] sm:max-w-[380px] transition duration-300 transform hover:scale-[1.02] group cursor-pointer" onclick="openLightbox(12)">
+                            <div class="relative rounded-[2rem] overflow-hidden bg-black aspect-[9/16] flex items-center justify-center border border-white/10 shadow-inner">
+                                <img src="images/playstore_feature_graphic_1786934250764.jpg" alt="Bannière Officielle Quran Kareem Hifd" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6 justify-between">
+                                    <span class="text-white text-xs font-bold bg-amber-500/80 px-3 py-1.5 rounded-full backdrop-blur-md">🔍 Cliquer pour Agrandir</span>
+                                    <span class="text-amber-400 text-xs font-bold">13 / 13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots Pagination -->
+            <div class="flex justify-center items-center gap-2 mt-4 flex-wrap max-w-xl mx-auto" id="carousel-dots">
+                <!-- Dynamically generated 13 dots -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden flex items-center justify-center p-4 transition-all duration-300">
+        <button onclick="closeLightbox()" aria-label="Fermer la vue agrandie"
+            class="absolute top-6 right-6 w-12 h-12 rounded-full glass border border-white/20 hover:border-amber-400 flex items-center justify-center text-white text-2xl hover:text-amber-400 transition z-50">
+            ✕
+        </button>
+
+        <button onclick="lightboxPrev()" aria-label="Affiche précédente"
+            class="absolute left-4 md:left-10 w-14 h-14 rounded-full glass border border-white/20 hover:border-amber-400 flex items-center justify-center text-white hover:text-amber-400 transition z-50 active:scale-95">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+
+        <div class="relative max-w-md w-full max-h-[85vh] flex flex-col items-center justify-center">
+            <img id="lightbox-img" src="images/playstore_home_all_cards_1786984303281.jpg" alt="Affiche Grand Format"
+                class="max-w-full max-h-[80vh] object-contain rounded-3xl shadow-2xl border border-amber-500/30">
+            <div class="mt-4 glass px-6 py-2 rounded-full border border-white/10 text-sm font-bold text-amber-400">
+                Affiche <span id="lightbox-index" class="text-white">1</span> sur 13
+            </div>
+        </div>
+
+        <button onclick="lightboxNext()" aria-label="Affiche suivante"
+            class="absolute right-4 md:right-10 w-14 h-14 rounded-full glass border border-white/20 hover:border-amber-400 flex items-center justify-center text-white hover:text-amber-400 transition z-50 active:scale-95">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+    </div>
 
     <!-- Features Section -->
     <section id="features" class="py-32 px-6 bg-white/[0.02]">
@@ -157,24 +436,37 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                 <div class="glass p-10 rounded-[3rem] border border-amber-500/10">
                     <div class="w-16 h-16 bg-amber-500/20 rounded-2xl flex items-center justify-center mb-8">
-                        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                            </path>
+                        </svg>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-white">Lecture Sacrée</h3>
-                    <p class="text-gray-400 leading-relaxed">Un Mushaf d'une clarté absolue avec une typographie optimisée pour la mémorisation visuelle.</p>
+                    <p class="text-gray-400 leading-relaxed">Un Mushaf d'une clarté absolue avec une typographie
+                        optimisée pour la mémorisation visuelle.</p>
                 </div>
                 <div class="glass p-10 rounded-[3rem] border border-amber-500/10">
                     <div class="w-16 h-16 bg-amber-500/20 rounded-2xl flex items-center justify-center mb-8">
-                        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-white">Hifz Intelligent</h3>
-                    <p class="text-gray-400 leading-relaxed">Suivez vos progrès sourate par sourate avec des outils d'auto-évaluation et de révision.</p>
+                    <p class="text-gray-400 leading-relaxed">Suivez vos progrès sourate par sourate avec des outils
+                        d'auto-évaluation et de révision.</p>
                 </div>
                 <div class="glass p-10 rounded-[3rem] border border-amber-500/10">
                     <div class="w-16 h-16 bg-amber-500/20 rounded-2xl flex items-center justify-center mb-8">
-                        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-white">Précision Totale</h3>
-                    <p class="text-gray-400 leading-relaxed">Horaires de prière calculés avec une précision chirurgicale selon votre localisation exacte.</p>
+                    <p class="text-gray-400 leading-relaxed">Horaires de prière calculés avec une précision chirurgicale
+                        selon votre localisation exacte.</p>
                 </div>
             </div>
         </div>
@@ -184,32 +476,41 @@
     <section id="privacy" class="py-24 px-6 bg-slate-900/50">
         <div class="max-w-5xl mx-auto glass p-10 md:p-20 rounded-[3rem] border border-amber-500/20">
             <h2 class="text-4xl font-bold mb-10 text-center gradient-gold">Politique de Confidentialité</h2>
-            
+
             <div class="space-y-10 text-gray-300 text-sm leading-relaxed">
                 <div>
                     <h3 class="text-xl font-bold text-white mb-4">1. Introduction</h3>
-                    <p>L'application <strong>Quran Kareem Hifd</strong> (développée par Adil Chana) s'engage à protéger la vie privée de ses utilisateurs. Cette politique détaille nos pratiques concernant la collecte, l'utilisation et la protection des données conformément aux règles de la Google Play Console.</p>
+                    <p>L'application <strong>Quran Kareem Hifd</strong> (développée par Adil Chana) s'engage à protéger
+                        la vie privée de ses utilisateurs. Cette politique détaille nos pratiques concernant la
+                        collecte, l'utilisation et la protection des données conformément aux règles de la Google Play
+                        Console.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
                         <h3 class="text-lg font-bold text-amber-400 mb-3">2. Données de Localisation</h3>
-                        <p>Notre application demande l'accès à votre <strong>localisation précise ou approximative</strong>. Cette donnée est utilisée exclusivement pour :</p>
+                        <p>Notre application demande l'accès à votre <strong>localisation précise ou
+                                approximative</strong>. Cette donnée est utilisée exclusivement pour :</p>
                         <ul class="list-disc ml-5 mt-2 space-y-1">
                             <li>Calculer les horaires de prière exacts (Adhan).</li>
                             <li>Déterminer la direction de la Qibla.</li>
                         </ul>
-                        <p class="mt-2 text-xs italic">Ces données ne sont jamais partagées, vendues, ni stockées sur nos serveurs.</p>
+                        <p class="mt-2 text-xs italic">Ces données ne sont jamais partagées, vendues, ni stockées sur
+                            nos serveurs.</p>
                     </div>
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
                         <h3 class="text-lg font-bold text-amber-400 mb-3">3. Achats et Abonnements</h3>
-                        <p>Pour les fonctionnalités Premium, nous utilisons <strong>RevenueCat</strong> et le système de facturation de <strong>Google Play</strong>. Nous ne traitons pas directement vos informations bancaires.</p>
+                        <p>Pour les fonctionnalités Premium, nous utilisons <strong>RevenueCat</strong> et le système de
+                            facturation de <strong>Google Play</strong>. Nous ne traitons pas directement vos
+                            informations bancaires.</p>
                     </div>
                 </div>
 
                 <div>
                     <h3 class="text-xl font-bold text-white mb-4">4. Stockage des Données Locales</h3>
-                    <p>Vos progrès de mémorisation (Hifz), vos favoris et vos paramètres sont stockés localement sur votre appareil via une base de données <strong>SQLite</strong> sécurisée. Ces informations ne quittent jamais votre téléphone sans votre action explicite.</p>
+                    <p>Vos progrès de mémorisation (Hifz), vos favoris et vos paramètres sont stockés localement sur
+                        votre appareil via une base de données <strong>SQLite</strong> sécurisée. Ces informations ne
+                        quittent jamais votre téléphone sans votre action explicite.</p>
                 </div>
 
                 <div>
@@ -224,12 +525,16 @@
 
                 <div>
                     <h3 class="text-xl font-bold text-white mb-4">6. Protection des Enfants</h3>
-                    <p>Conformément aux règles de Google Play sur les familles, nous déclarons que l'application ne collecte pas sciemment de données auprès d'enfants de moins de 13 ans sans le consentement des parents.</p>
+                    <p>Conformément aux règles de Google Play sur les familles, nous déclarons que l'application ne
+                        collecte pas sciemment de données auprès d'enfants de moins de 13 ans sans le consentement des
+                        parents.</p>
                 </div>
 
                 <div>
                     <h3 class="text-xl font-bold text-white mb-4">7. Vos Droits (RGPD)</h3>
-                    <p>Vous disposez d'un droit d'accès, de rectification et de suppression de vos données stockées localement. Vous pouvez réinitialiser toutes vos données directement dans les paramètres de l'application.</p>
+                    <p>Vous disposez d'un droit d'accès, de rectification et de suppression de vos données stockées
+                        localement. Vous pouvez réinitialiser toutes vos données directement dans les paramètres de
+                        l'application.</p>
                 </div>
 
                 <div class="pt-8 border-t border-white/10 text-center">
@@ -245,28 +550,317 @@
     <section id="contact" class="py-24 px-6 relative overflow-hidden">
         <div class="max-w-4xl mx-auto glass p-12 md:p-16 rounded-[3rem] border border-amber-500/10 text-center">
             <h2 class="text-3xl font-bold mb-6 text-amber-400">Besoin d'aide ?</h2>
-            <p class="text-gray-400 mb-10 text-lg">Une question sur la mémorisation ou un problème technique ? Contactez-moi directement.</p>
-            <div class="inline-flex items-center space-x-4 bg-white/5 px-8 py-4 rounded-2xl border border-white/10 hover:border-amber-500/50 transition cursor-pointer group">
-                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                <a href="mailto:chana.adi@gmail.com" class="text-xl font-bold text-white group-hover:text-amber-400 transition">chana.adi@gmail.com</a>
+            <p class="text-gray-400 mb-10 text-lg">Une question sur la mémorisation ou un problème technique ?
+                Contactez-moi directement.</p>
+            <div
+                class="inline-flex items-center space-x-4 bg-white/5 px-8 py-4 rounded-2xl border border-white/10 hover:border-amber-500/50 transition cursor-pointer group">
+                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                    </path>
+                </svg>
+                <a href="mailto:chana.adi@gmail.com"
+                    class="text-xl font-bold text-white group-hover:text-amber-400 transition">chana.adi@gmail.com</a>
             </div>
             <p class="mt-8 text-gray-500 text-xs uppercase tracking-widest font-bold">Réponse sous 24h à 48h</p>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-20 px-6 border-t border-white/5">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
-            <div class="flex items-center space-x-4">
-                <img src="icone.png" alt="Logo" class="w-10 h-10 rounded-lg">
-                <span class="font-bold text-gray-400">© 2026 Quran Kareem Hifd | Adil Chana</span>
-            </div>
-            <div class="flex space-x-8 text-gray-500 text-sm font-bold uppercase tracking-widest">
-                <a href="#privacy" class="hover:text-amber-400">Confidentialité</a>
-                <a href="#contact" class="hover:text-amber-400">Contact Support</a>
-            </div>
-        </div>
-    </footer>
+    <!-- Carrousel & Lightbox Interactive JavaScript -->
+    <script>
+        (function() {
+            console.log("🟢 [Quran Kareem Hifd] Initialisation du Carrousel 13 Affiches Play Store (Nano Banana)...");
 
+            const posters = [
+                "images/playstore_home_all_cards_1786984303281.jpg",
+                "images/playstore_hifz_slide_1786933407462.jpg",
+                "images/playstore_tajweed_nano_1786982398390.jpg",
+                "images/playstore_quran_zoom_1786933342798.jpg",
+                "images/playstore_day_night_mode_1786992580638.jpg",
+                "images/playstore_prayer_adhan_1786933568044.jpg",
+                "images/playstore_widget_slide_1786933484108.jpg",
+                "images/playstore_qiblah_slide_1786933923407.jpg",
+                "images/playstore_single_tasbih_1786934819874.jpg",
+                "images/playstore_single_duaa_1786934959440.jpg",
+                "images/playstore_single_tafsir_1786935136337.jpg",
+                "images/playstore_tasbih_duaa_1786934031764.jpg",
+                "images/playstore_feature_graphic_1786934250764.jpg"
+            ];
+
+            const totalSlides = posters.length;
+            let currentSlide = 0;
+            let isAutoplayActive = true;
+            let autoplayInterval = null;
+            let activeLightboxIndex = 0;
+
+            const track = document.getElementById('carousel-track');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const currentIndexLabel = document.getElementById('carousel-current-index');
+            const prevBtn = document.getElementById('carousel-prev-btn');
+            const nextBtn = document.getElementById('carousel-next-btn');
+            const pauseBtn = document.getElementById('carousel-pause-btn');
+            const pauseIcon = document.getElementById('pause-icon');
+            const dotsContainer = document.getElementById('carousel-dots');
+            const viewport = document.getElementById('carousel-viewport');
+
+            // --- Génération des Dots de pagination ---
+            if (dotsContainer) {
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('button');
+                    dot.setAttribute('aria-label', `Aller à l'affiche ${i + 1}`);
+                    dot.className = `h-2.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-8 bg-amber-400 shadow-md shadow-amber-400/50' : 'w-2.5 bg-white/20 hover:bg-amber-400/50'}`;
+                    dot.addEventListener('click', () => {
+                        console.log(`🔘 [Carrousel] Clic sur le point indicateur #${i + 1}`);
+                        goToSlide(i);
+                        resetAutoplay();
+                    });
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            // Mise à jour de l'affichage du carrousel (1 seule image centrale à la fois)
+            function updateCarousel() {
+                const maxIndex = totalSlides - 1;
+                
+                // Clamping de l'index
+                if (currentSlide > maxIndex) currentSlide = 0;
+                if (currentSlide < 0) currentSlide = maxIndex;
+
+                const offset = -(currentSlide * 100);
+                track.style.transform = `translateX(${offset}%)`;
+
+                // Mise à jour du compteur
+                if (currentIndexLabel) {
+                    currentIndexLabel.textContent = String(currentSlide + 1).padStart(2, '0');
+                }
+
+                // Mise à jour visuelle des dots
+                if (dotsContainer && dotsContainer.children) {
+                    Array.from(dotsContainer.children).forEach((dot, idx) => {
+                        if (idx === currentSlide) {
+                            dot.className = 'h-2.5 w-8 rounded-full bg-amber-400 shadow-md shadow-amber-400/50 transition-all duration-300';
+                        } else {
+                            dot.className = 'h-2.5 w-2.5 rounded-full bg-white/20 hover:bg-amber-400/50 transition-all duration-300';
+                        }
+                    });
+                }
+
+                // Opacité et mise en valeur
+                slides.forEach((slide, idx) => {
+                    if (idx === currentSlide) {
+                        slide.style.opacity = '1';
+                        slide.style.filter = 'none';
+                    } else {
+                        slide.style.opacity = '0.3';
+                        slide.style.filter = 'blur(2px)';
+                    }
+                });
+            }
+
+            function goToSlide(index) {
+                currentSlide = index;
+                updateCarousel();
+            }
+
+            function nextSlide() {
+                if (currentSlide >= totalSlides - 1) {
+                    currentSlide = 0;
+                } else {
+                    currentSlide++;
+                }
+                console.log(`➡️ [Carrousel] Affiche suivante : #${currentSlide + 1} / ${totalSlides}`);
+                updateCarousel();
+            }
+
+            function prevSlide() {
+                if (currentSlide <= 0) {
+                    currentSlide = totalSlides - 1;
+                } else {
+                    currentSlide--;
+                }
+                console.log(`⬅️ [Carrousel] Affiche précédente : #${currentSlide + 1} / ${totalSlides}`);
+                updateCarousel();
+            }
+
+            // Boutons d'action
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    nextSlide();
+                    resetAutoplay();
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    prevSlide();
+                    resetAutoplay();
+                });
+            }
+
+            // Gestion de l'Autoplay
+            function startAutoplay() {
+                if (autoplayInterval) clearInterval(autoplayInterval);
+                autoplayInterval = setInterval(() => {
+                    if (isAutoplayActive) {
+                        nextSlide();
+                    }
+                }, 3800);
+            }
+
+            function resetAutoplay() {
+                startAutoplay();
+            }
+
+            if (pauseBtn) {
+                pauseBtn.addEventListener('click', () => {
+                    isAutoplayActive = !isAutoplayActive;
+                    if (isAutoplayActive) {
+                        pauseIcon.textContent = '⏸';
+                        pauseBtn.title = "Mettre en pause l'autoplay";
+                        console.log("▶️ [Carrousel] Autoplay Relancé");
+                    } else {
+                        pauseIcon.textContent = '▶';
+                        pauseBtn.title = "Activer l'autoplay";
+                        console.log("⏸ [Carrousel] Autoplay Mis en pause");
+                    }
+                });
+            }
+
+            // Pause autoplay au survol de la souris
+            if (viewport) {
+                viewport.addEventListener('mouseenter', () => {
+                    isAutoplayActive = false;
+                });
+                viewport.addEventListener('mouseleave', () => {
+                    if (pauseIcon && pauseIcon.textContent === '⏸') {
+                        isAutoplayActive = true;
+                    }
+                });
+            }
+
+            // --- Support Swipe Tactile (Mobile) & Drag Souris (Desktop) ---
+            let startX = 0;
+            let currentX = 0;
+            let isDragging = false;
+
+            function onTouchStart(e) {
+                startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+                isDragging = true;
+                isAutoplayActive = false;
+            }
+
+            function onTouchMove(e) {
+                if (!isDragging) return;
+                currentX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+            }
+
+            function onTouchEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                const diffX = startX - currentX;
+                const threshold = 50; // pixels minimums pour déclencher le swipe
+
+                if (Math.abs(diffX) > threshold) {
+                    if (diffX > 0) {
+                        console.log("👆 [Carrousel] Geste Swipe Gauche (Suivant)");
+                        nextSlide();
+                    } else {
+                        console.log("👆 [Carrousel] Geste Swipe Droite (Précédent)");
+                        prevSlide();
+                    }
+                }
+                resetAutoplay();
+            }
+
+            if (viewport) {
+                viewport.addEventListener('touchstart', onTouchStart, { passive: true });
+                viewport.addEventListener('touchmove', onTouchMove, { passive: true });
+                viewport.addEventListener('touchend', onTouchEnd);
+
+                viewport.addEventListener('mousedown', onTouchStart);
+                window.addEventListener('mousemove', onTouchMove);
+                window.addEventListener('mouseup', onTouchEnd);
+            }
+
+            // Navigation au clavier
+            window.addEventListener('keydown', (e) => {
+                const lightbox = document.getElementById('lightbox-modal');
+                const isLightboxOpen = lightbox && !lightbox.classList.contains('hidden');
+
+                if (isLightboxOpen) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowRight') lightboxNext();
+                    if (e.key === 'ArrowLeft') lightboxPrev();
+                } else {
+                    if (e.key === 'ArrowRight') {
+                        nextSlide();
+                        resetAutoplay();
+                    }
+                    if (e.key === 'ArrowLeft') {
+                        prevSlide();
+                        resetAutoplay();
+                    }
+                }
+            });
+
+            // Redimensionnement de la fenêtre
+            window.addEventListener('resize', () => {
+                updateCarousel();
+            });
+
+            // Initialisation du carrousel
+            updateCarousel();
+            startAutoplay();
+
+            // --- Lightbox Modal (Plein Écran Zoom) ---
+            window.openLightbox = function(index) {
+                activeLightboxIndex = index;
+                const modal = document.getElementById('lightbox-modal');
+                const img = document.getElementById('lightbox-img');
+                const label = document.getElementById('lightbox-index');
+
+                if (modal && img && posters[activeLightboxIndex]) {
+                    img.src = posters[activeLightboxIndex];
+                    if (label) label.textContent = String(activeLightboxIndex + 1);
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                    console.log(`🔍 [Lightbox] Affichage grand format de l'affiche #${activeLightboxIndex + 1} (${posters[activeLightboxIndex]})`);
+                }
+            };
+
+            window.closeLightbox = function() {
+                const modal = document.getElementById('lightbox-modal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = '';
+                    console.log("❌ [Lightbox] Fermeture de la vue agrandie");
+                }
+            };
+
+            window.lightboxNext = function() {
+                activeLightboxIndex = (activeLightboxIndex + 1) % totalSlides;
+                const img = document.getElementById('lightbox-img');
+                const label = document.getElementById('lightbox-index');
+                if (img && posters[activeLightboxIndex]) img.src = posters[activeLightboxIndex];
+                if (label) label.textContent = String(activeLightboxIndex + 1);
+                console.log(`🔍 [Lightbox] Affiche suivante : #${activeLightboxIndex + 1} (${posters[activeLightboxIndex]})`);
+            };
+
+            window.lightboxPrev = function() {
+                activeLightboxIndex = (activeLightboxIndex - 1 + totalSlides) % totalSlides;
+                const img = document.getElementById('lightbox-img');
+                const label = document.getElementById('lightbox-index');
+                if (img && posters[activeLightboxIndex]) img.src = posters[activeLightboxIndex];
+                if (label) label.textContent = String(activeLightboxIndex + 1);
+                console.log(`🔍 [Lightbox] Affiche précédente : #${activeLightboxIndex + 1} (${posters[activeLightboxIndex]})`);
+            };
+
+            console.log("✅ [Quran Kareem Hifd] Carrousel et Lightbox prêts (13 affiches Nano Banana connectées).");
+        })();
+    </script>
 </body>
+
 </html>
